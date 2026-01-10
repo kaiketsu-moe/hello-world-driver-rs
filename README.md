@@ -1,5 +1,8 @@
 # Hello Driver
 
+**ВНИМАНИЕ:** Этот проект настроен для сборки с обычным **WDK + Visual Studio 2022**. Официальный репозиторий `windows-drivers-rs` рекомендует использовать **eWDK (Enterprise WDK)**. Если у вас нет eWDK, используйте скрипт `setup_wdk_env.cmd` для сборки, иначе получите ошибки путей и bindgen.
+
+
 ## референсы
 
 - [Windows-rust-driver-samples](https://github.com/microsoft/Windows-rust-driver-samples)
