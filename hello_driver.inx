@@ -48,14 +48,7 @@ StartType      = 3               ; SERVICE_DEMAND_START
 ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
 ServiceBinary  = %13%\hello_driver.sys
 
-;
-;--- hello_driver_Device Coinstaller installation ------
-;
 
-[hello_driver_Device.NT.Wdf]
-KmdfService = hello_driver, hello_driver_wdfsect
-[hello_driver_wdfsect]
-KmdfLibraryVersion = $KMDFVERSION$
 
 [Strings]
 SPSVCINST_ASSOCSERVICE = 0x00000002
