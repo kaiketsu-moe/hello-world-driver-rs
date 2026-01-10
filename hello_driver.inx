@@ -1,0 +1,66 @@
+;
+; hello_driver.inf
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %ProviderString%
+CatalogFile = hello_driver.cat
+DriverVer   = 01/01/2026,1.0.0.0
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskId1%,,,""
+
+[SourceDisksFiles]
+hello_driver.sys = 1,,
+
+;*****************************************
+; Install Section
+;*****************************************
+
+[Manufacturer]
+%StdMfg%=Standard,NT$ARCH$
+
+[Standard.NT$ARCH$]
+%hello_driver.DeviceDesc% = hello_driver_Device, Root\hello_driver
+
+[hello_driver_Device.NT]
+CopyFiles = Drivers_Dir
+
+[Drivers_Dir]
+hello_driver.sys
+
+;-------------- Service installation
+[hello_driver_Device.NT.Services]
+AddService = hello_driver,%SPSVCINST_ASSOCSERVICE%, hello_driver_Service_Inst
+
+; -------------- hello_driver driver install sections
+[hello_driver_Service_Inst]
+DisplayName    = %hello_driver.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\hello_driver.sys
+
+;
+;--- hello_driver_Device Coinstaller installation ------
+;
+
+[hello_driver_Device.NT.Wdf]
+KmdfService = hello_driver, hello_driver_wdfsect
+[hello_driver_wdfsect]
+KmdfLibraryVersion = $KMDFVERSION$
+
+[Strings]
+SPSVCINST_ASSOCSERVICE = 0x00000002
+ProviderString         = "Sample Provider"
+StdMfg                 = "(Standard system devices)"
+DiskId1                = "Hello Driver Installation Disk #1"
+hello_driver.DeviceDesc  = "Hello Driver Device"
+hello_driver.SVCDESC     = "Hello Driver Service"
